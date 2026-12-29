@@ -165,7 +165,21 @@ COMMANDS
 
 По результатам исследования, приведённым в отчёте, для смешанного хранилища примерно из 5000 объектов расход памяти составил около 241 байта на объект. Для структур с большим количеством каталогов показатель был выше — около 261 байта на объект. В эксперименте время `MV` практически не зависело от размера перемещаемого поддерева.
 
-**Важно:** в этот минимальный снимок репозитория включён исходный файл приложения. Чтобы сделать исследование полностью воспроизводимым, дополнительно добавьте исходные файлы тестов, benchmark-скрипт, данные измерений и визуализатор из рабочей папки курсовой, если они у вас сохранились.
+В репозитории также находятся автоматические тесты, скрипт экспериментального исследования, результаты измерений и визуализатор внутренних состояний. Это позволяет отдельно проверять корректность операций, повторять исследование производительности и наглядно наблюдать за изменениями иерархии и AVL-деревьев.
+
+Запуск тестов из корня репозитория:
+
+```bash
+python3 -m pytest -v
+```
+
+Запуск визуализатора из корня репозитория:
+
+```bash
+python3 -m visualizator.visualize_filesystem
+```
+
+Скрипт исследования производительности находится в `benchmark/benchmark.py`, результаты измерений — в `benchmark/results/`, а отдельное описание исследования — в `docs/performance-study.md`.
 
 ## Ограничения
 
@@ -181,6 +195,21 @@ COMMANDS
 hierarchical-resource-storage/
 ├── src/
 │   └── main.py
+│
+├── tests/
+│   └── test_filesystem.py
+│
+├── benchmark/
+│   ├── benchmark.py
+│   └── results/
+│
+├── visualizator/
+│   ├── visualize_filesystem.py
+│   └── scenario.txt
+│
+├── docs/
+│   └── performance-study.md
+│
 ├── README.md
 └── .gitignore
 ```
@@ -270,7 +299,21 @@ The coursework report describes 67 successful test executions covering AVL inser
 
 According to the report, a mixed storage of approximately 5,000 objects used around 241 bytes per object. A directory-heavy structure used around 261 bytes per object. The measured runtime of `MV` remained nearly independent of the size of the moved subtree.
 
-**Reproducibility note:** this minimal repository snapshot contains the application source. Add the original test suite, benchmark scripts, measurement data, and visualizer from the coursework workspace to make the reported experiments independently reproducible.
+The repository also includes the automated test suite, the experimental benchmark script, measurement results, and a visualizer for internal data-structure states. These resources make it possible to test the operations, repeat the performance study, and inspect how the hierarchy and per-directory AVL trees change.
+
+Run the tests from the repository root:
+
+```bash
+python3 -m pytest -v
+```
+
+Run the visualizer from the repository root:
+
+```bash
+python3 -m visualizator.visualize_filesystem
+```
+
+The benchmark script is located at `benchmark/benchmark.py`; measurement results are stored in `benchmark/results/`; the separate performance-study document is available at `docs/performance-study.md`.
 
 ## Limitations
 
@@ -286,6 +329,21 @@ According to the report, a mixed storage of approximately 5,000 objects used aro
 hierarchical-resource-storage/
 ├── src/
 │   └── main.py
+│
+├── tests/
+│   └── test_filesystem.py
+│
+├── benchmark/
+│   ├── benchmark.py
+│   └── results/
+│
+├── visualizator/
+│   ├── visualize_filesystem.py
+│   └── scenario.txt
+│
+├── docs/
+│   └── performance-study.md
+│
 ├── README.md
 └── .gitignore
 ```
